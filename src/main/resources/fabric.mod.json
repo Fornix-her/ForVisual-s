@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "forvisual",
+  "version": "26.1.2-plus",
+  "name": "ForVisual",
+  "description": "Client-side HUD and visuals",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.forvisual.ForVisual"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.1.2", "java": ">=25", "fabric-api": "*" }
+}
