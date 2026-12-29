@@ -1,0 +1,31 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Unpack the zip (first run only)
+        run: |
+          zip=$(ls ForVisual*.zip 2>/dev/null | head -n 1)
+          [ -z "$zip" ] && exit 0
+          unzip -o "$zip" -x 'ForVisual/.github/*'
+          cp -a ForVisual/. .
+          rm -rf ForVisual "$zip"
+          chmod +x gradlew
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Unpack sources"
+          git push
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: microsoft
+      - run: ./gradlew build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ForVisual
+          path: build/libs/
